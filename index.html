@@ -51,7 +51,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 <section id="t1">
  <h2>어떤 산업이 중요한가?</h2>
  <p class="note">영향력계수가 1보다 크면 그 산업의 수요가 늘 때 경제 전체가 평균보다 크게 늘어납니다. 감응도계수가 1보다 크면 다른 산업이 성장할 때 그 산업이 평균보다 크게 영향을 받습니다. 점을 클릭하거나 목록에서 산업을 고르세요.</p>
- <div class="unit"><b>단위·지표 안내</b> 영향력계수·감응도계수는 전 산업 평균을 1로 맞춘 상대지수(단위 없음)입니다. 수입유발계수·부가가치유발계수는 국산품 최종수요 1원당 유발되는 수입·부가가치(원/원, 단위 없음)입니다. 총산출은 억원·조원(원자료는 백만원)으로 표시하고, 비용 구조는 총산출(=총투입) 대비 %입니다.</div>
+ <div class="unit"><b>단위·지표 안내</b> 영향력계수·감응도계수는 전 산업 평균을 1로 맞춘 상대지수(단위 없음)입니다. 수입유발계수·부가가치유발계수는 국산품 최종수요 1원당 유발되는 수입·부가가치(원/원, 단위 없음)입니다. 총산출은 억원·조원(원자료는 백만원)으로 표시합니다. 사 오는 곳의 %는 이 산업의 중간투입 합계 중 비중, 파는 곳의 %는 이 산업의 중간수요(다른 산업에 판 중간재) 합계 중 비중이며(자기 산업 내 거래 포함), 비용 구조는 총투입(=총산출) 대비 %입니다.</div>
  <div class="grid">
   <div class="card"><div class="chart"><canvas id="c1"></canvas></div></div>
   <div class="card"><div class="row"><select id="s1"></select></div><div id="d1"></div></div>
@@ -112,8 +112,8 @@ function diag(){const k=+$('#s1').value;
  const a=D.infl[k]>=1,b=D.sens[k]>=1,ty=a&&b?'핵심 산업 (영향력·감응도 모두 큼)':a?'후방 연쇄형 (다른 산업을 끌어올리는 힘이 큼)':b?'중간재 공급형 (다른 산업의 영향을 크게 받음)':'독립적 산업 (둘 다 작음)';
  const o=D.out[k],c=D.cost,sh=(l,v)=>`<tr><td>${l}</td><td class="r">${(v/o*100).toFixed(1)}%</td></tr>`;
  $('#d1').innerHTML=`<p><span class="tag">${ty}</span></p><p class="li">영향력 ${D.infl[k].toFixed(3)} · 감응도 ${D.sens[k].toFixed(3)} · 수입유발 ${D.impind[k].toFixed(3)} · 부가가치유발 ${D.vaind[k].toFixed(3)}<br>총산출 ${won(o)}</p>
- <b>이 산업이 사 오는 곳 (상위 10)</b>${tb(topk(D.Z.map(r=>r[k]),10),sum(D.Z.map(r=>r[k])))}
- <b>이 산업이 파는 곳 (상위 10)</b>${tb(topk(D.Z[k],10),sum(D.Z[k]))}
+ <b>이 산업이 사 오는 곳 (상위 10 · 중간투입 합계 중 %)</b>${tb(topk(D.Z.map(r=>r[k]),10),sum(D.Z.map(r=>r[k])))}
+ <b>이 산업이 파는 곳 (상위 10 · 중간수요 합계 중 %)</b>${tb(topk(D.Z[k],10),sum(D.Z[k]))}
  <b>비용 구조 (총투입 대비)</b><table>${sh('중간투입',c.mid[k])}${sh('피용자보수',c.comp[k])}${sh('영업잉여',c.op[k])}${sh('고정자본소모',c.dep[k])}${sh('생산세(보조금 공제)',c.tax[k])}</table>`}
 function list(){$('#lst').innerHTML=SC.map((s,j)=>`<b>${'AB'[j]}</b>: `+(s.map((x,q)=>`${D.names[x[0]]} +${x[1].toLocaleString()}억원 <a href="#" data-j="${j}" data-q="${q}">삭제</a>`).join(' / ')||'없음')).join('<br>')}
 function calc(s){const dF=Array(D.n).fill(0);s.forEach(([i,a])=>dF[i]+=a*100);
